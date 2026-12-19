@@ -63,7 +63,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Last year of the three-year window the score averages (2025 covers 2023-2025)."
+            "description": "Last year of the data window behind the score: a three-year window from 2012 on (2025 covers 2023-2025); the 2011 row is the first report's ranking, based on a longer pooled window."
           },
           {
             "name": "report_year",
@@ -88,47 +88,52 @@
           {
             "name": "lower_95",
             "type": "number",
-            "description": "Lower bound of the 95% confidence interval."
+            "description": "Lower bound of the 95% confidence interval (from 2019)."
           },
           {
             "name": "upper_95",
             "type": "number",
-            "description": "Upper bound of the 95% confidence interval."
+            "description": "Upper bound of the 95% confidence interval (from 2019)."
           },
           {
             "name": "explained_by_gdp_per_capita",
             "type": "number",
-            "description": "Part of the life evaluation explained by GDP per head (log)."
+            "description": "Part of the gap between the life evaluation and Dystopia explained by (from 2019) GDP per head (log)."
           },
           {
             "name": "explained_by_social_support",
             "type": "number",
-            "description": "Part of the life evaluation explained by social support."
+            "description": "Part of the gap between the life evaluation and Dystopia explained by (from 2019) social support."
           },
           {
             "name": "explained_by_healthy_life_expectancy",
             "type": "number",
-            "description": "Part of the life evaluation explained by healthy life expectancy."
+            "description": "Part of the gap between the life evaluation and Dystopia explained by (from 2019) healthy life expectancy."
           },
           {
             "name": "explained_by_freedom",
             "type": "number",
-            "description": "Part of the life evaluation explained by freedom to make life choices."
+            "description": "Part of the gap between the life evaluation and Dystopia explained by (from 2019) freedom to make life choices."
           },
           {
             "name": "explained_by_generosity",
             "type": "number",
-            "description": "Part of the life evaluation explained by generosity."
+            "description": "Part of the gap between the life evaluation and Dystopia explained by (from 2019) generosity."
           },
           {
             "name": "explained_by_corruption",
             "type": "number",
-            "description": "Part of the life evaluation explained by perceptions of corruption."
+            "description": "Part of the gap between the life evaluation and Dystopia explained by (from 2019) perceptions of corruption."
           },
           {
             "name": "dystopia_plus_residual",
             "type": "number",
-            "description": "The rest of the score: a hypothetical lowest-scoring country (\"Dystopia\") plus what the six factors leave unexplained."
+            "description": "The rest of the score: a hypothetical lowest-scoring country (\"Dystopia\") plus what the six factors leave unexplained (from 2019)."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Correction made to an evident error in the source workbook."
           }
         ],
         "primaryKey": [
@@ -204,18 +209,18 @@
             "type": "text",
             "staticData": [
               {
-                "year": 2024,
+                "year": 2025,
                 "v": 3,
                 "t": "Finland"
               },
               {
-                "year": 2024,
-                "v": 21,
+                "year": 2025,
+                "v": 21.3,
                 "t": "United States"
               },
               {
-                "year": 2024,
-                "v": 27.5,
+                "year": 2025,
+                "v": 27,
                 "t": "Canada"
               }
             ],

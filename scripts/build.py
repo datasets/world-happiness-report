@@ -14,14 +14,19 @@ EXPECT = ["Year", "Rank", "Country name", "Life evaluation (3-year average)", "L
 assert hdr[:13] == EXPECT, hdr[:13]
 OUT = ["year", "report_year", "rank", "country", "life_evaluation", "lower_95", "upper_95", "explained_by_gdp_per_capita",
        "explained_by_social_support", "explained_by_healthy_life_expectancy", "explained_by_freedom", "explained_by_generosity",
-       "explained_by_corruption", "dystopia_plus_residual"]
+       "explained_by_corruption", "dystopia_plus_residual", "note"]
+# Evident errors in the source workbook: (year, country) -> (corrected rank, note)
+FIXES = {(2018, "Sri Lanka"): (130, "Source workbook gives rank 120 (a tie with Gambia, with no rank 130); its score places it 130th, as in the published WHR 2019.")}
 out = []
 for r in rows[1:]:
     if r[0] is None or r[2] is None:
         continue
     y = int(r[0])
     num = lambda v: "" if v is None else f"{float(v):.3f}"
-    out.append([y, y + 1, int(r[1]), str(r[2]).strip(), num(r[3]), num(r[4]), num(r[5])] + [num(v) for v in r[6:13]])
+    country, rank, note = str(r[2]).strip(), int(r[1]), ""
+    if (y, country) in FIXES:
+        rank, note = FIXES[(y, country)]
+    out.append([y, y + 1, rank, country, num(r[3]), num(r[4]), num(r[5])] + [num(v) for v in r[6:13]] + [note])
 out.sort(key=lambda x: (-x[0], x[2]))
 keys = [(x[0], x[3]) for x in out]
 assert len(keys) == len(set(keys)), "duplicate country-year"

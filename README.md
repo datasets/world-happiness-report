@@ -1,4 +1,4 @@
-Which countries are the happiest, and how have the rankings changed? This dataset gives the World Happiness Report's average life evaluation, on a scale from 0 to 10, and the ranking it produces, for about 150 countries each year since 2011, with the report's estimates of how much six factors (income, social support, healthy life expectancy, freedom, generosity and corruption) explain each score.
+Which countries are the happiest, and how have the rankings changed? This dataset gives the World Happiness Report's average life evaluation, on a scale from 0 to 10, and the ranking it produces, for about 150 countries each year since 2011, with, from 2019, confidence intervals and the report's estimates of how much six factors (income, social support, healthy life expectancy, freedom, generosity and corruption) explain each score.
 
 ## What stands out
 
@@ -9,13 +9,13 @@ Which countries are the happiest, and how have the rankings changed? This datase
 
 ## Data
 
-- `data/happiness.csv`: one row per country and year: rank, average life evaluation with its 95% confidence interval, and the parts of the score explained by each of the six factors and by "Dystopia" plus the residual.
+- `data/happiness.csv`: one row per country and year: rank and average life evaluation, and from 2019 the 95% confidence interval and the parts of the score explained by each of the six factors and by "Dystopia" plus the residual (missing for three countries in 2023).
 
-Each year's score is a three-year average ending that year, published in the next year's report: the 2025 figures (for 2023-2025) are the World Happiness Report 2026 ranking. There is no 2013 ranking.
+From 2012 each year's score is a three-year average ending that year, published in the next year's report: the 2025 figures (for 2023-2025) are the World Happiness Report 2026 ranking. The 2011 row is the first report's ranking (2012), based on a longer pooled window, so comparisons with 2011 are approximate. There is no 2013 ranking, because there was no 2014 report.
 
 ## Method and caveats
 
-The scores come from the Gallup World Poll, which asks about 1,000 people a year in each country to rate their life on a ladder from 0 (the worst possible life) to 10 (the best). Rankings of countries with close scores are uncertain: use the confidence intervals. The six factors do not change a country's score; they are the report's estimates of how much of the gap between each country and a hypothetical least happy country ("Dystopia") is accounted for by national averages of GDP per head, social support and so on. The set of countries varies from year to year (from 137 to 158).
+The scores come from the Gallup World Poll, which asks about 1,000 people a year in each country to rate their life on a ladder from 0 (the worst possible life) to 10 (the best). Rankings of countries with close scores are uncertain: use the confidence intervals where available (from 2019). The six factors do not change a country's score; they are the report's estimates of how much of the gap between each country and a hypothetical least happy country ("Dystopia") is accounted for by national averages of GDP per head, social support and so on. The set of countries varies from year to year (from 137 to 158). The source workbook gives Sri Lanka rank 120 in 2018, a tie with Gambia with no rank 130; it is corrected to 130 here and noted in the `note` column. The figures quoted above are for the WHR 2026 edition and will change when the next report is added.
 
 ## Source and licence
 
