@@ -15,7 +15,7 @@ Each year's score is a three-year average ending that year, published in the nex
 
 ## Method and caveats
 
-The scores come from the Gallup World Poll, which asks about 1,000 people a year in each country to rate their life on a ladder from 0 (the worst possible life) to 10 (the best). Rankings of countries with close scores are uncertain: use the confidence intervals. The six factors do not change a country's score; they are the report's estimates of how much of the gap between each country and a hypothetical least happy country ("Dystopia") is accounted for by national averages of GDP per head, social support and so on. The set of countries varies from year to year (from 143 to 158).
+The scores come from the Gallup World Poll, which asks about 1,000 people a year in each country to rate their life on a ladder from 0 (the worst possible life) to 10 (the best). Rankings of countries with close scores are uncertain: use the confidence intervals. The six factors do not change a country's score; they are the report's estimates of how much of the gap between each country and a hypothetical least happy country ("Dystopia") is accounted for by national averages of GDP per head, social support and so on. The set of countries varies from year to year (from 137 to 158).
 
 ## Source and licence
 
