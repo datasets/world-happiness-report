@@ -1,0 +1,232 @@
+{
+  "name": "world-happiness-report",
+  "title": "World Happiness Report: Life Evaluations by Country Since 2011",
+  "description": "Finland has topped the World Happiness Report for nine years running, while the United States has slid from 11th in 2011 to 23rd and Canada from 5th to 25th. Average life evaluations (on a 0 to 10 scale), rankings and the factors that explain them for about 150 countries each year since 2011, from the World Happiness Report.",
+  "status": "monitored",
+  "version": "2026.3.0",
+  "keywords": [
+    "World Happiness Report",
+    "happiest countries",
+    "happiness ranking by country",
+    "life evaluation",
+    "Cantril ladder",
+    "Gallup World Poll",
+    "Finland happiest country",
+    "US happiness ranking",
+    "wellbeing by country",
+    "World Happiness Report 2026"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "World Happiness Report: \"This data, and all the other content on our website, is freely available under a Creative Commons Attribution (CC BY 4.0) licence.\" Credit: Helliwell, J. F., Layard, R., Sachs, J. D., De Neve, J.-E., Aknin, L. B., & Wang, S. (Eds.). (2026). World Happiness Report 2026. University of Oxford: Wellbeing Research Centre; data from the Gallup World Poll.",
+      "path": "https://worldhappiness.report/data-sharing/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Happiness Report 2026, Data for Figure 2.1 (2011-2025)",
+      "path": "https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx"
+    },
+    {
+      "title": "World Happiness Report, data sharing",
+      "path": "https://worldhappiness.report/data-sharing/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "resources": {
+        "happiness": {
+          "key": [
+            "year",
+            "country"
+          ],
+          "minRows": 2100
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "happiness",
+      "path": "data/happiness.csv",
+      "title": "Life evaluation, rank and explanatory factors by country and year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Last year of the three-year window the score averages (2025 covers 2023-2025)."
+          },
+          {
+            "name": "report_year",
+            "type": "year",
+            "description": "Year of the World Happiness Report that published the ranking (year + 1)."
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank that year (1 = highest life evaluation)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory as the report names it."
+          },
+          {
+            "name": "life_evaluation",
+            "type": "number",
+            "description": "Average answer to the Cantril ladder question (0 = worst possible life, 10 = best), three-year average."
+          },
+          {
+            "name": "lower_95",
+            "type": "number",
+            "description": "Lower bound of the 95% confidence interval."
+          },
+          {
+            "name": "upper_95",
+            "type": "number",
+            "description": "Upper bound of the 95% confidence interval."
+          },
+          {
+            "name": "explained_by_gdp_per_capita",
+            "type": "number",
+            "description": "Part of the life evaluation explained by GDP per head (log)."
+          },
+          {
+            "name": "explained_by_social_support",
+            "type": "number",
+            "description": "Part of the life evaluation explained by social support."
+          },
+          {
+            "name": "explained_by_healthy_life_expectancy",
+            "type": "number",
+            "description": "Part of the life evaluation explained by healthy life expectancy."
+          },
+          {
+            "name": "explained_by_freedom",
+            "type": "number",
+            "description": "Part of the life evaluation explained by freedom to make life choices."
+          },
+          {
+            "name": "explained_by_generosity",
+            "type": "number",
+            "description": "Part of the life evaluation explained by generosity."
+          },
+          {
+            "name": "explained_by_corruption",
+            "type": "number",
+            "description": "Part of the life evaluation explained by perceptions of corruption."
+          },
+          {
+            "name": "dystopia_plus_residual",
+            "type": "number",
+            "description": "The rest of the score: a hypothetical lowest-scoring country (\"Dystopia\") plus what the six factors leave unexplained."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "country"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ranks",
+      "title": "The US and Canada have slid down the happiness rankings since 2011",
+      "description": "Rank in the World Happiness Report (1 = happiest), by data year: Finland (dark), the United States (grey, dashed) and Canada (grey). There is no 2013 ranking.",
+      "resourceName": "happiness",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 40,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "reverse": true,
+          "domain": [
+            1,
+            30
+          ],
+          "label": "Rank (1 = happiest)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "rank",
+            "stroke": "#8b929d",
+            "filter": [
+              {
+                "field": "country",
+                "eq": "Canada"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "rank",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,3",
+            "filter": [
+              {
+                "field": "country",
+                "eq": "United States"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "rank",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "country",
+                "eq": "Finland"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2024,
+                "v": 3,
+                "t": "Finland"
+              },
+              {
+                "year": 2024,
+                "v": 21,
+                "t": "United States"
+              },
+              {
+                "year": 2024,
+                "v": 27.5,
+                "t": "Canada"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    }
+  ]
+}
