@@ -155,7 +155,11 @@
         "marginLeft": 40,
         "x": {
           "tickFormat": "d",
-          "label": null
+          "label": null,
+          "domain": [
+            2011,
+            2033
+          ]
         },
         "y": {
           "grid": true,
@@ -209,17 +213,17 @@
             "staticData": [
               {
                 "year": 2025,
-                "v": 3,
+                "v": 1,
                 "t": "Finland"
               },
               {
                 "year": 2025,
-                "v": 21.3,
+                "v": 23,
                 "t": "United States"
               },
               {
                 "year": 2025,
-                "v": 27,
+                "v": 25.6,
                 "t": "Canada"
               }
             ],
@@ -227,9 +231,11 @@
             "y": "v",
             "text": "t",
             "fontSize": 11,
-            "textAnchor": "end"
+            "textAnchor": "start",
+            "dx": 5
           }
-        ]
+        ],
+        "marginRight": 10
       }
     }
   ]
