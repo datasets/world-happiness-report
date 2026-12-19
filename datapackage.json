@@ -159,10 +159,9 @@
         },
         "y": {
           "grid": true,
-          "reverse": true,
           "domain": [
-            1,
-            30
+            30,
+            1
           ],
           "label": "Rank (1 = happiest)"
         },
