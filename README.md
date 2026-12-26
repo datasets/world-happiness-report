@@ -9,7 +9,7 @@ Which countries are the happiest, and how have the rankings changed? This datase
 
 ## Data
 
-- `data/happiness.csv`: one row per country and year: rank and average life evaluation, and from 2019 the 95% confidence interval and the parts of the score explained by each of the six factors and by "Dystopia" plus the residual (missing for three countries in 2023).
+- `data/happiness.csv`: one row per country and year: rank and average life evaluation, and from 2019 the 95% confidence interval and the parts of the score explained by each of the six factors and by "Dystopia" plus the residual (all missing for Bahrain, Tajikistan and Palestine in 2023; one factor and the residual are also missing in six other rows between 2022 and 2025).
 
 From 2012 each year's score is a three-year average ending that year, published in the next year's report: the 2025 figures (for 2023-2025) are the World Happiness Report 2026 ranking. The 2011 row is the first report's ranking (2012), based on a longer pooled window, so comparisons with 2011 are approximate. There is no 2013 ranking, because there was no 2014 report.
 
