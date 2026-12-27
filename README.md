@@ -1,4 +1,4 @@
-Mexico ranks as a happier country than the United States: 12th against 23rd. This dataset gives the World Happiness Report's average life evaluation, on a scale from 0 to 10, and the ranking it produces, for about 150 countries each year since 2011, with, from 2019, confidence intervals and the report's estimates of how much six factors (income, social support, healthy life expectancy, freedom, generosity and corruption) explain each score.
+Mexico is a happier country than the United States: 12th against 23rd in the 2026 report. This dataset gives the World Happiness Report's average life evaluation, on a scale from 0 to 10, and the ranking it produces, for about 150 countries each year since 2011, with, from 2019, confidence intervals and the report's estimates of how much six factors (income, social support, healthy life expectancy, freedom, generosity and corruption) explain each score.
 
 ## What stands out
 

@@ -1,7 +1,7 @@
 {
   "name": "world-happiness-report",
   "title": "World Happiness Report: Life Evaluations by Country Since 2011",
-  "description": "Mexico ranks as a happier country than the United States: 12th against 23rd. Finland has been top for nine years running, and Canada has slid from 5th in 2011 to 25th. Average life evaluations (on a 0 to 10 scale), rankings and the factors that explain them for about 150 countries each year since 2011, from the World Happiness Report.",
+  "description": "Mexico is a happier country than the United States: 12th against 23rd in the 2026 report. Finland has been top for nine years running, and Canada has slid from 5th in 2011 to 25th. Average life evaluations (on a 0 to 10 scale), rankings and the factors that explain them for about 150 countries each year since 2011, from the World Happiness Report.",
   "status": "monitored",
   "version": "2026.3.0",
   "keywords": [
